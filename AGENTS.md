@@ -10,7 +10,7 @@ For an explicit command, read the matching skill and follow it from the target p
 - `/why` or `$why` — [Why](skills/why/SKILL.md). Trace the historical record read-only.
 - `/architect` or `$architect` — [Architect](skills/architect/SKILL.md). Compare two designs before coding.
 - `/no-comments` or `$no-comments` — [No Comments](skills/no-comments/SKILL.md). Clean redundant comments and refactor verified issues in the Git diff by default. Only `--project` enables project-wide scope and parallel workers. `--audit` makes either scope read-only.
-- `/memory` or `$memory` — [Memory](skills/memory/SKILL.md). Clean the active host's native memory for the current task. Use `--project` for all entries tied to this repository and `--audit` for a read-only report. In Claude Code use `/tbstack:memory` with the plugin.
+- `/memory-cleanup` or `$memory-cleanup` — [Memory Cleanup](skills/memory-cleanup/SKILL.md). Clean the active host's native memory for the current task. Use `--project` for all entries tied to this repository and `--audit` for a read-only report.
 - `/recall` or `$recall` — [Recall](skills/recall/SKILL.md). Reconstruct recent work against live evidence without editing.
 - `/correct` or `$correct` — [Correct](skills/correct/SKILL.md). Prevent repeated mistakes and verify the fix. Use `--audit` to investigate only.
 - `/no-prose` or `$no-prose` — [No Prose](skills/no-prose/SKILL.md). Trim agent guidance with evidence. Use `--audit` to inventory only.

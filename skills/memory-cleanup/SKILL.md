@@ -1,9 +1,9 @@
 ---
-name: memory
-description: "Use /tbstack:memory in Claude Code, $memory in Codex or /memory where available to clean the active agent's native memory. Find duplicates, stale facts, contradictions and low-value notes. Use --audit for a preview and --project for all memories tied to this project."
+name: memory-cleanup
+description: "Use /memory-cleanup or $memory-cleanup to clean the active agent's native memory. Find duplicates, stale facts, contradictions and low-value notes. Use --audit for a preview and --project for all memories tied to this project."
 ---
 
-# Memory
+# Memory Cleanup
 
 Would losing this note change a future decision? Keep the reason, exception or user preference that the code cannot tell you.
 

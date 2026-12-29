@@ -21,7 +21,7 @@ The collection is inspired by [pstack](https://github.com/cursor/plugins/tree/ma
 | [design-principles](skills/design-principles/SKILL.md) | Extract, update or audit the principles behind project decisions. | `DESIGN_PRINCIPLES.md` |
 | [empirical-research](skills/empirical-research/SKILL.md) | Test a technical proposal against the current implementation and return a verdict. | `research/<topic>.md` |
 | [expert-swarm](skills/expert-swarm/SKILL.md) | Choose specialist agents, brief and dispatch them, then verify the combined result. | Changes within the requested task |
-| [memory](skills/memory/SKILL.md) | Clean stale, duplicate and contradictory notes in the active agent’s native memory. | Existing native entries where supported |
+| [memory-cleanup](skills/memory-cleanup/SKILL.md) | Clean stale, duplicate and contradictory notes in the active agent’s native memory. | Existing native entries where supported |
 | [no-comments](skills/no-comments/SKILL.md) | Remove redundant comments and refactor verified workarounds. | Source files in scope |
 | [no-prose](skills/no-prose/SKILL.md) | Replace redundant agent guidance with verified checks and evaluate judgment calls. | Scoped instructions and checks |
 | [project-goals](skills/project-goals/SKILL.md) | Define success metrics, measure baselines and check progress against approved targets. | `PROJECT_GOALS.md` |
@@ -100,21 +100,21 @@ Choose the command that fits the question. Each works independently.
 
 ```text
 /recall Upload retries             Where did we leave off? Check the last seven days.
-/tbstack:memory testing            Clean Claude Code auto memory about testing.
-/tbstack:memory --audit            Preview changes for the current task.
-/tbstack:memory --project          Clean this project's Claude Code memories.
-$memory --project --audit          Inspect this project's Codex memories.
-$memory uploads                    Review native Codex memories about uploads.
+/memory-cleanup testing            Clean Claude Code auto memory about testing.
+/memory-cleanup --audit            Preview changes for the current task.
+/memory-cleanup --project          Clean this project's Claude Code memories.
+$memory-cleanup --project --audit  Inspect this project's Codex memories.
+$memory-cleanup uploads            Review native Codex memories about uploads.
 /correct --audit                   Which mistakes have happened at least twice?
 /correct                           Prevent recurring mistakes and verify the fix.
 /no-prose --audit AGENTS.md        Which instructions can we enforce or remove?
 /no-prose AGENTS.md                Trim only what the evidence supports.
 ```
 
-The memory skill works on the active host's existing notes. It never creates a project-root `MEMORY.md`. `--project` expands the review to the current repository's entries and allows parallel read-only reviewers. `--audit` prevents all edits in either scope.
+The memory-cleanup skill works on the active host's existing notes. It never creates a project-root `MEMORY.md`. `--project` expands the review to the current repository's entries and allows parallel read-only reviewers. `--audit` prevents all edits in either scope.
 
-- **Claude Code** — Use `/tbstack:memory` with the plugin. The [built-in /memory command](https://code.claude.com/docs/en/memory) opens Claude's memory controls. For a standalone copy, ask Claude to follow `.claude/skills/memory/SKILL.md` explicitly. The skill edits existing auto memory notes and their index in the configured directory, usually `~/.claude/projects/<project>/memory/`.
-- **Codex** — Use `$memory`. The [local memory stores](https://developers.openai.com/codex/memories/) under `$CODEX_HOME/memories/` or `$CODEX_HOME/memories_v2/` contain generated state. If the host lacks a supported way to edit a specific entry, the skill reports proposed corrections without rewriting generated files.
+- **Claude Code** — Use `/memory-cleanup`, or `/tbstack:memory-cleanup` with the plugin. The separate [built-in /memory command](https://code.claude.com/docs/en/memory) opens Claude's memory controls. The skill edits existing auto memory notes and their index in the configured directory, usually `~/.claude/projects/<project>/memory/`.
+- **Codex** — Use `$memory-cleanup`. The [local memory stores](https://developers.openai.com/codex/memories/) under `$CODEX_HOME/memories/` or `$CODEX_HOME/memories_v2/` contain generated state. If the host lacks a supported way to edit a specific entry, the skill reports proposed corrections without rewriting generated files.
 
 ### Code cleanup and cross-review
 
