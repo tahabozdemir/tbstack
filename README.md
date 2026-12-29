@@ -32,19 +32,17 @@ Choose one method per host. Installing the plugin and linking the same skills sh
 
 ### Install as a plugin
 
-Run these commands from the root of this repository.
-
 Claude Code:
 
 ```sh
-claude plugin marketplace add "$PWD"
+claude plugin marketplace add tahabozdemir/tbstack
 claude plugin install tbstack@tbstack
 ```
 
 Codex:
 
 ```sh
-codex plugin marketplace add "$PWD"
+codex plugin marketplace add tahabozdemir/tbstack
 codex plugin add tbstack@tbstack
 ```
 
@@ -52,12 +50,12 @@ Cursor loads local plugins from `~/.cursor/plugins/local/`:
 
 ```sh
 mkdir -p ~/.cursor/plugins/local
-git clone "$PWD" ~/.cursor/plugins/local/tbstack
+git clone https://github.com/tahabozdemir/tbstack.git ~/.cursor/plugins/local/tbstack
 ```
 
 ### Link single skills
 
-Edits in this repository take effect through the link, which suits development. Run these from the root of this repository and replace `why` with any skill name.
+Clone this repository first. Edits in the clone take effect through the link, which suits development. Run these from the root of the clone and replace `why` with any skill name.
 
 ```sh
 mkdir -p ~/.claude/skills ~/.cursor/skills ~/.agents/skills
@@ -70,7 +68,7 @@ If the destination already exists, move it aside first. Otherwise `ln` creates t
 
 ### Copy into one project
 
-The copy is self-contained and can be committed with that project.
+The copy is self-contained and can be committed with that project. Run these from the root of a clone.
 
 ```sh
 mkdir -p /path/to/project/.claude/skills

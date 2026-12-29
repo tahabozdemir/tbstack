@@ -6,6 +6,8 @@
   "author": {
     "name": "Taha Bozdemir"
   },
+  "homepage": "https://github.com/tahabozdemir/tbstack",
+  "repository": "https://github.com/tahabozdemir/tbstack",
   "license": "MIT",
   "keywords": [
     "agent-skills",
