@@ -1,0 +1,4 @@
+interface:
+  display_name: "No Prose"
+  short_description: "Trim agent instructions and verify what matters"
+  default_prompt: "$no-prose --audit Identify redundant instructions and rules the project can enforce."

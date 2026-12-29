@@ -17,11 +17,15 @@ The collection is inspired by [pstack](https://github.com/cursor/plugins/tree/ma
 | Skill | Purpose | Writes |
 | --- | --- | --- |
 | [architect](skills/architect/SKILL.md) | Compare two designs through call sites, types, state ownership and module boundaries. | Nothing for design-only requests |
+| [correct](skills/correct/SKILL.md) | Prevent repeated mistakes and prove the fix against past failures. | In-scope implementation and checks |
 | [design-principles](skills/design-principles/SKILL.md) | Extract, update or audit the principles behind project decisions. | `DESIGN_PRINCIPLES.md` |
 | [empirical-research](skills/empirical-research/SKILL.md) | Test a technical proposal against the current implementation and return a verdict. | `research/<topic>.md` |
 | [expert-swarm](skills/expert-swarm/SKILL.md) | Choose specialist agents, brief and dispatch them, then verify the combined result. | Changes within the requested task |
+| [memory](skills/memory/SKILL.md) | Clean stale, duplicate and contradictory notes in the active agent’s native memory. | Existing native entries where supported |
 | [no-comments](skills/no-comments/SKILL.md) | Remove redundant comments and refactor verified workarounds. | Source files in scope |
+| [no-prose](skills/no-prose/SKILL.md) | Replace redundant agent guidance with verified checks and evaluate judgment calls. | Scoped instructions and checks |
 | [project-goals](skills/project-goals/SKILL.md) | Define success metrics, measure baselines and check progress against approved targets. | `PROJECT_GOALS.md` |
+| [recall](skills/recall/SKILL.md) | Check recent work against the live project and return one next step. | Nothing |
 | [why](skills/why/SKILL.md) | Trace the recorded reason for a design choice, workaround or threshold. | Nothing |
 
 Ask for an audit or preview to get a chat-only report from the skills that write files.
@@ -90,7 +94,29 @@ Use a slash in Claude Code and Cursor, or a dollar sign in Codex. Claude Code pr
 /expert-swarm Find out why the feed jumps while images load.
 ```
 
-Two skills accept flags:
+### Agent memory and learning
+
+Choose the command that fits the question. Each works independently.
+
+```text
+/recall Upload retries             Where did we leave off? Check the last seven days.
+/tbstack:memory testing            Clean Claude Code auto memory about testing.
+/tbstack:memory --audit            Preview changes for the current task.
+/tbstack:memory --project          Clean this project's Claude Code memories.
+$memory --project --audit          Inspect this project's Codex memories.
+$memory uploads                    Review native Codex memories about uploads.
+/correct --audit                   Which mistakes have happened at least twice?
+/correct                           Prevent recurring mistakes and verify the fix.
+/no-prose --audit AGENTS.md        Which instructions can we enforce or remove?
+/no-prose AGENTS.md                Trim only what the evidence supports.
+```
+
+The memory skill works on the active host's existing notes. It never creates a project-root `MEMORY.md`. `--project` expands the review to the current repository's entries and allows parallel read-only reviewers. `--audit` prevents all edits in either scope.
+
+- **Claude Code** — Use `/tbstack:memory` with the plugin. The [built-in /memory command](https://code.claude.com/docs/en/memory) opens Claude's memory controls. For a standalone copy, ask Claude to follow `.claude/skills/memory/SKILL.md` explicitly. The skill edits existing auto memory notes and their index in the configured directory, usually `~/.claude/projects/<project>/memory/`.
+- **Codex** — Use `$memory`. The [local memory stores](https://developers.openai.com/codex/memories/) under `$CODEX_HOME/memories/` or `$CODEX_HOME/memories_v2/` contain generated state. If the host lacks a supported way to edit a specific entry, the skill reports proposed corrections without rewriting generated files.
+
+### Code cleanup and cross-review
 
 ```text
 /no-comments                      Clean the current Git diff
@@ -145,12 +171,15 @@ For a release, set the same `version` in all three `plugin.json` files. Claude C
 
 tbstack is released under the [MIT License](LICENSE).
 
-Three skills are adapted from [pstack](https://github.com/cursor/plugins/tree/main/pstack) by Lauren Tan, under the MIT License. Each keeps its license and a link to the original.
+Six skills are adapted from [pstack](https://github.com/cursor/plugins/tree/main/pstack) by Lauren Tan, under the MIT License. Each keeps its license and a link to the original.
 
 | Skill | Original | License |
 | --- | --- | --- |
 | architect | [pstack/architect](https://github.com/cursor/plugins/blob/main/pstack/skills/architect/SKILL.md) | [MIT](skills/architect/LICENSE) |
+| correct | [pstack/correct](https://github.com/cursor/plugins/blob/main/pstack/skills/correct/SKILL.md) | [MIT](skills/correct/LICENSE) |
 | no-comments | [pstack/no-comments](https://github.com/cursor/plugins/blob/main/pstack/skills/no-comments/SKILL.md) | [MIT](skills/no-comments/LICENSE) |
+| no-prose | [pstack/no-prose](https://github.com/cursor/plugins/blob/main/pstack/skills/no-prose/SKILL.md) | [MIT](skills/no-prose/LICENSE) |
+| recall | [pstack/recall](https://github.com/cursor/plugins/blob/main/pstack/skills/recall/SKILL.md) | [MIT](skills/recall/LICENSE) |
 | why | [pstack/why](https://github.com/cursor/plugins/blob/main/pstack/skills/why/SKILL.md) | [MIT](skills/why/LICENSE) |
 
 tbstack is an independent project and is not affiliated with Cursor or pstack.

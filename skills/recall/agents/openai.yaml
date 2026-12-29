@@ -1,0 +1,4 @@
+interface:
+  display_name: "Recall"
+  short_description: "Recover current project state from recent work"
+  default_prompt: "$recall Where did I leave off in this project and what should I do next?"

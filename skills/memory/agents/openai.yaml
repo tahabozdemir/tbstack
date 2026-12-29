@@ -1,0 +1,4 @@
+interface:
+  display_name: "Memory"
+  short_description: "Clean stale and duplicate native agent memories"
+  default_prompt: "$memory --project --audit Review native memories for this project and show proposed corrections."

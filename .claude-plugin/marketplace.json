@@ -8,7 +8,7 @@
     {
       "name": "tbstack",
       "source": "./",
-      "description": "Agentic engineering skills for design, research, delegation and code cleanup."
+      "description": "Agentic engineering skills for design, research, delegation, agent memory and code cleanup."
     }
   ]
 }

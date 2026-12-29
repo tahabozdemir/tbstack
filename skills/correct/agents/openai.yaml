@@ -1,0 +1,4 @@
+interface:
+  display_name: "Correct"
+  short_description: "Prevent recurring mistakes with verified checks"
+  default_prompt: "$correct --audit Find repeated mistakes and suggest the strongest practical fix."

@@ -1,8 +1,8 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "tbstack",
-  "version": "0.1.0",
-  "description": "Agentic engineering skills for design, research, delegation and code cleanup. Evidence before opinion, with every skill usable on its own.",
+  "version": "0.2.2",
+  "description": "Agentic engineering skills for design, research, delegation, agent memory and code cleanup. Evidence before opinion, with every skill usable on its own.",
   "author": {
     "name": "Taha Bozdemir"
   },
@@ -14,6 +14,7 @@
     "architecture",
     "code-review",
     "design-principles",
+    "agent-memory",
     "research",
     "subagents",
     "workflow"
