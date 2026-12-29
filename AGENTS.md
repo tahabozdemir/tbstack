@@ -1,0 +1,21 @@
+# Project skills
+
+Write all skill instructions, descriptions, examples and interface metadata in English. This applies to new skills and updates.
+
+For an explicit command, read the matching skill and follow it from the target project root. Accept either the slash or dollar prefix.
+
+- `/design-principles` or `$design-principles` — [Design Principles](skills/design-principles/SKILL.md)
+- `/project-goals` or `$project-goals` — [Project Goals](skills/project-goals/SKILL.md)
+- `/empirical-research` or `$empirical-research` — [Empirical Research](skills/empirical-research/SKILL.md)
+- `/why` or `$why` — [Why](skills/why/SKILL.md). Trace the historical record read-only.
+- `/architect` or `$architect` — [Architect](skills/architect/SKILL.md). Compare two designs before coding.
+- `/no-comments` or `$no-comments` — [No Comments](skills/no-comments/SKILL.md). Clean redundant comments and refactor verified issues in the Git diff by default. Only `--project` enables project-wide scope and parallel workers. `--audit` makes either scope read-only.
+
+For an explicit `/expert-swarm` or `$expert-swarm` request, read and follow [Expert Swarm](skills/expert-swarm/SKILL.md). The lead selects specialists and dispatches the requested work. Workers execute only their own briefs.
+
+## Repository layout
+
+- Edit skills only under `skills/`. It is the single source of truth.
+- `.claude/skills/` and `.cursor/skills/` hold relative symbolic links to `skills/`. Never replace a link with a copy. Add one link in each directory for a new skill.
+- Keep every skill independently usable. Another skill may be an optional aid, never a requirement.
+- Preserve `LICENSE` files and attribution links in adapted skills.

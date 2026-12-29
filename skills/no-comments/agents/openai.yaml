@@ -1,0 +1,4 @@
+interface:
+  display_name: "No Comments"
+  short_description: "Clean up comments and refactor verified workarounds"
+  default_prompt: "$no-comments Remove redundant comments and refactor verified workarounds in the current Git diff while preserving behavior."

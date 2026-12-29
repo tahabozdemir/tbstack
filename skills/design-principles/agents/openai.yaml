@@ -1,0 +1,4 @@
+interface:
+  display_name: "Design Principles"
+  short_description: "Document design principles and their rationale"
+  default_prompt: "$design-principles Identify the project's design principles, supporting evidence and exceptions."

@@ -1,0 +1,4 @@
+interface:
+  display_name: "Architect"
+  short_description: "Compare two designs and who owns each piece of state"
+  default_prompt: "$architect Sketch two designs for this change, compare them and explain your choice."

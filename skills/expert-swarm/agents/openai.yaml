@@ -1,0 +1,4 @@
+interface:
+  display_name: "Expert Swarm"
+  short_description: "Select specialists, delegate work and verify results"
+  default_prompt: "$expert-swarm Select specialists for this task, assign distinct responsibilities and verify the combined result."

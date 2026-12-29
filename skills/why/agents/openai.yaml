@@ -1,0 +1,4 @@
+interface:
+  display_name: "Why"
+  short_description: "Trace decisions through commits and pull requests"
+  default_prompt: "$why Explain why this decision was made and how it evolved. Cite the relevant records."

@@ -1,0 +1,112 @@
+# tbstack
+
+A personal collection of agentic engineering skills for Claude Code, Cursor and Codex. Each skill is a plain Markdown procedure that an agent reads and follows with the tools it already has.
+
+The collection is inspired by [pstack](https://github.com/cursor/plugins/tree/main/pstack), Lauren Tan's skill stack for Cursor.
+
+## Philosophy
+
+- **Evidence before opinion.** Cite the commit, test or measurement. Label inferences and say what remains unknown.
+- **Decisions with a cost.** Compare real alternatives, name the tradeoff and state what would reverse the choice.
+- **Scope is a contract.** Audits and investigations stay read-only. Edits stay within the authorized scope.
+- **Agent-native.** Skills rely on the agent's reasoning and its host's search, history and editing tools.
+- **Independent by design.** Every skill works alone. Skills may use each other's output when it exists but never require it.
+
+## Available skills
+
+| Skill | Purpose | Writes |
+| --- | --- | --- |
+| [architect](skills/architect/SKILL.md) | Compare two designs through call sites, types, state ownership and module boundaries. | Nothing for design-only requests |
+| [design-principles](skills/design-principles/SKILL.md) | Extract, update or audit the principles behind project decisions. | `DESIGN_PRINCIPLES.md` |
+| [empirical-research](skills/empirical-research/SKILL.md) | Test a technical proposal against the current implementation and return a verdict. | `research/<topic>.md` |
+| [expert-swarm](skills/expert-swarm/SKILL.md) | Choose specialist agents, brief and dispatch them, then verify the combined result. | Changes within the requested task |
+| [no-comments](skills/no-comments/SKILL.md) | Remove redundant comments and refactor verified workarounds. | Source files in scope |
+| [project-goals](skills/project-goals/SKILL.md) | Define success metrics, measure baselines and check progress against approved targets. | `PROJECT_GOALS.md` |
+| [why](skills/why/SKILL.md) | Trace the recorded reason for a design choice, workaround or threshold. | Nothing |
+
+Ask for an audit or preview to get a chat-only report from the skills that write files.
+
+## Installation
+
+Run these commands from the root of this repository. Replace `why` with any skill name.
+
+**Link for all your projects.** Edits in this repository take effect through the link.
+
+```sh
+mkdir -p ~/.claude/skills ~/.cursor/skills ~/.agents/skills
+ln -s "$PWD/skills/why" ~/.claude/skills/why   # Claude Code
+ln -s "$PWD/skills/why" ~/.cursor/skills/why   # Cursor
+ln -s "$PWD/skills/why" ~/.agents/skills/why   # Codex
+```
+
+If the destination already exists, move it aside first. Otherwise `ln` creates the link inside the existing directory.
+
+**Copy into one project.** The copy is self-contained and can be committed with that project.
+
+```sh
+mkdir -p /path/to/project/.claude/skills
+cp -R skills/why /path/to/project/.claude/skills/
+```
+
+Use `.cursor/skills` for Cursor or `.agents/skills` for Codex. Copy the whole skill directory so its references, scripts and license stay with it.
+
+## Usage
+
+Use a slash in Claude Code and Cursor, or a dollar sign in Codex.
+
+```text
+/why Why does the retry limit stop at five attempts?
+/architect Design offline sync for the notes list.
+/design-principles Audit the principles behind the networking layer.
+/project-goals Measure our cold-start baseline.
+/empirical-research Would cursor pagination fix the duplicate rows?
+/expert-swarm Find out why the feed jumps while images load.
+```
+
+Two skills accept flags:
+
+```text
+/no-comments                      Clean the current Git diff
+/no-comments --audit              Report on the diff without editing
+/no-comments --project            Clean the whole project with parallel workers
+/no-comments --project --audit    Report on the whole project without editing
+/expert-swarm --cross-review ...  Add an independent Codex review of the result
+```
+
+`--cross-review` needs Python 3 and an authenticated [Codex CLI](https://github.com/openai/codex) with access to the model named in the [review procedure](skills/expert-swarm/references/cross-review.md). It sends the selected files to that model. Everything else in the collection works without it.
+
+## Compatibility
+
+| Host | Inside this repository | Personal directory | Invocation |
+| --- | --- | --- | --- |
+| Claude Code | `.claude/skills/` links | `~/.claude/skills/` | `/skill-name` |
+| Cursor | `.cursor/skills/` links | `~/.cursor/skills/` | `/skill-name` |
+| Codex | Routed by [AGENTS.md](AGENTS.md) | `~/.agents/skills/` | `$skill-name` |
+
+- In Claude Code, a personal skill overrides a project skill with the same name. Link personal skills to this repository to avoid running an outdated copy.
+- Each skill's `agents/openai.yaml` supplies display metadata for Codex. Other hosts can ignore it.
+- Subagents are optional. Skills that delegate fall back to sequential work when the host has no subagent support.
+- The links need a filesystem with symbolic link support. On Windows, enable `core.symlinks` in Git before checkout.
+
+## Structure
+
+```text
+tbstack/
+├── skills/            Canonical skill sources. Edit here.
+├── .claude/skills/    Relative links to skills/
+├── .cursor/skills/    Relative links to skills/
+├── AGENTS.md          Command routing and repository rules
+└── README.md
+```
+
+## Attribution
+
+Three skills are adapted from [pstack](https://github.com/cursor/plugins/tree/main/pstack) by Lauren Tan, under the MIT License. Each keeps its license and a link to the original.
+
+| Skill | Original | License |
+| --- | --- | --- |
+| architect | [pstack/architect](https://github.com/cursor/plugins/blob/main/pstack/skills/architect/SKILL.md) | [MIT](skills/architect/LICENSE) |
+| no-comments | [pstack/no-comments](https://github.com/cursor/plugins/blob/main/pstack/skills/no-comments/SKILL.md) | [MIT](skills/no-comments/LICENSE) |
+| why | [pstack/why](https://github.com/cursor/plugins/blob/main/pstack/skills/why/SKILL.md) | [MIT](skills/why/LICENSE) |
+
+tbstack is an independent project and is not affiliated with Cursor or pstack.

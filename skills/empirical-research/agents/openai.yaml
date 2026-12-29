@@ -1,0 +1,4 @@
+interface:
+  display_name: "Empirical Research"
+  short_description: "Compare technical options with reproducible experiments"
+  default_prompt: "$empirical-research Compare the proposed change with the current implementation and explain what the evidence shows."

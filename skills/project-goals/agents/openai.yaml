@@ -1,0 +1,4 @@
+interface:
+  display_name: "Project Goals"
+  short_description: "Define measurable goals for a project and its subsystems"
+  default_prompt: "$project-goals List the project's success metrics, current measurements and proposed targets separately."
