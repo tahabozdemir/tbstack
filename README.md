@@ -28,9 +28,36 @@ Ask for an audit or preview to get a chat-only report from the skills that write
 
 ## Installation
 
-Run these commands from the root of this repository. Replace `why` with any skill name.
+Choose one method per host. Installing the plugin and linking the same skills shows each skill twice.
 
-**Link for all your projects.** Edits in this repository take effect through the link.
+### Install as a plugin
+
+Run these commands from the root of this repository.
+
+Claude Code:
+
+```sh
+claude plugin marketplace add "$PWD"
+claude plugin install tbstack@tbstack
+```
+
+Codex:
+
+```sh
+codex plugin marketplace add "$PWD"
+codex plugin add tbstack@tbstack
+```
+
+Cursor loads local plugins from `~/.cursor/plugins/local/`:
+
+```sh
+mkdir -p ~/.cursor/plugins/local
+git clone "$PWD" ~/.cursor/plugins/local/tbstack
+```
+
+### Link single skills
+
+Edits in this repository take effect through the link, which suits development. Run these from the root of this repository and replace `why` with any skill name.
 
 ```sh
 mkdir -p ~/.claude/skills ~/.cursor/skills ~/.agents/skills
@@ -41,7 +68,9 @@ ln -s "$PWD/skills/why" ~/.agents/skills/why   # Codex
 
 If the destination already exists, move it aside first. Otherwise `ln` creates the link inside the existing directory.
 
-**Copy into one project.** The copy is self-contained and can be committed with that project.
+### Copy into one project
+
+The copy is self-contained and can be committed with that project.
 
 ```sh
 mkdir -p /path/to/project/.claude/skills
@@ -52,7 +81,7 @@ Use `.cursor/skills` for Cursor or `.agents/skills` for Codex. Copy the whole sk
 
 ## Usage
 
-Use a slash in Claude Code and Cursor, or a dollar sign in Codex.
+Use a slash in Claude Code and Cursor, or a dollar sign in Codex. Claude Code prefixes plugin skills, so `/why` becomes `/tbstack:why` when installed as a plugin.
 
 ```text
 /why Why does the retry limit stop at five attempts?
@@ -84,6 +113,7 @@ Two skills accept flags:
 | Codex | Routed by [AGENTS.md](AGENTS.md) | `~/.agents/skills/` | `$skill-name` |
 
 - In Claude Code, a personal skill overrides a project skill with the same name. Link personal skills to this repository to avoid running an outdated copy.
+- Three manifests describe the same plugin: `plugin.json` is the portable [Agent Plugins](https://agent-plugins.org) manifest, and `.claude-plugin/` and `.cursor-plugin/` serve their hosts. Codex also reads the marketplace file in `.claude-plugin/`.
 - Each skill's `agents/openai.yaml` supplies display metadata for Codex. Other hosts can ignore it.
 - Subagents are optional. Skills that delegate fall back to sequential work when the host has no subagent support.
 - The links need a filesystem with symbolic link support. On Windows, enable `core.symlinks` in Git before checkout.
@@ -95,11 +125,27 @@ tbstack/
 ├── skills/            Canonical skill sources. Edit here.
 ├── .claude/skills/    Relative links to skills/
 ├── .cursor/skills/    Relative links to skills/
+├── .claude-plugin/    Claude Code manifest and marketplace
+├── .cursor-plugin/    Cursor manifest
+├── plugin.json        Portable plugin manifest
 ├── AGENTS.md          Command routing and repository rules
+├── LICENSE
 └── README.md
 ```
 
-## Attribution
+## Development
+
+Repository rules live in [AGENTS.md](AGENTS.md). Check the manifests and skills before committing:
+
+```sh
+claude plugin validate . --strict
+```
+
+For a release, set the same `version` in all three `plugin.json` files. Claude Code pins plugins installed from a Git marketplace to that version until the number changes.
+
+## License and attribution
+
+tbstack is released under the [MIT License](LICENSE).
 
 Three skills are adapted from [pstack](https://github.com/cursor/plugins/tree/main/pstack) by Lauren Tan, under the MIT License. Each keeps its license and a link to the original.
 

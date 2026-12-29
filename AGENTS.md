@@ -19,3 +19,6 @@ For an explicit `/expert-swarm` or `$expert-swarm` request, read and follow [Exp
 - `.claude/skills/` and `.cursor/skills/` hold relative symbolic links to `skills/`. Never replace a link with a copy. Add one link in each directory for a new skill.
 - Keep every skill independently usable. Another skill may be an optional aid, never a requirement.
 - Preserve `LICENSE` files and attribution links in adapted skills.
+- Keep `name`, `version`, `description`, `author`, `license` and `keywords` identical in `plugin.json`, `.claude-plugin/plugin.json` and `.cursor-plugin/plugin.json`. Bump `version` in all three when a release changes a skill.
+- When adding, renaming or removing a skill, update the command list above and the README table.
+- Run `claude plugin validate . --strict` before committing.

@@ -1,0 +1,14 @@
+{
+  "name": "tbstack",
+  "owner": {
+    "name": "Taha Bozdemir"
+  },
+  "description": "Agentic engineering skills by Taha Bozdemir.",
+  "plugins": [
+    {
+      "name": "tbstack",
+      "source": "./",
+      "description": "Agentic engineering skills for design, research, delegation and code cleanup."
+    }
+  ]
+}
