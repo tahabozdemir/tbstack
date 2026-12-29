@@ -1,0 +1,6 @@
+interface:
+  display_name: "Sharpen"
+  short_description: "Rewrite a task with concrete evidence and checks"
+  default_prompt: "$sharpen Rewrite my draft as a focused, verifiable prompt. Keep its scope and do not run the task."
+policy:
+  allow_implicit_invocation: false

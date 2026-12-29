@@ -4,6 +4,33 @@ A personal collection of agentic engineering skills for Claude Code, Cursor and 
 
 The collection is inspired by [pstack](https://github.com/cursor/plugins/tree/main/pstack), Lauren Tan's skill stack for Cursor.
 
+## Sharpen a draft
+
+Use `/sharpen`, `/tbstack:sharpen` with the Claude Code plugin or `$sharpen` in Codex when you want a better prompt before starting work.
+
+```text
+/sharpen Find out why the SwiftUI feed stutters when scrolling. Keep it read-only.
+```
+
+Sharpen identifies a missing expert check, primary evidence, a method and a way to verify the result. It returns a copyable prompt and stops. Ask for the prompt alone to skip the notes. You decide whether to run the result in a separate request.
+
+## Start with TB Mode
+
+Give [TB Mode](skills/tb-mode/SKILL.md) a task and a way to tell when it works. Use `/tb-mode` in a project, `/tbstack:tb-mode` with the Claude Code plugin or `$tb-mode` in Codex.
+
+```text
+/tb-mode Fix the duplicate charge after a timeout. Retrying must reuse the attempt ID.
+/tb-mode --audit Review the checkout diff for lost retries.
+/tbstack:tb-mode Design offline sync for notes. Keep existing callers working.
+$tb-mode Reduce cold-start time without delaying the first interaction.
+```
+
+The mode applies to the requested task. Simple edits go straight to implementation and verification. For larger tasks it selects one of seven playbooks covering investigation, design, features, bug fixes, refactoring, performance and review.
+
+A bug fix starts with a reproduction. If an old constraint matters, the agent checks its history with `why`. If the fix moves ownership, it compares designs with `architect`. Independent work can go to `expert-swarm`. Before final review, `no-comments` checks the relevant code diff and the agent repeats the original failing case.
+
+Reviews, investigations, design-only requests and `--audit` runs stay read-only. No background hook runs after a task. Request `recall`, `correct`, `no-prose` or `memory-cleanup` explicitly. For a standalone installation, copy the whole `tb-mode` directory including `playbooks/`. Missing siblings fall back to direct checks.
+
 ## Philosophy
 
 - **Evidence before opinion.** Cite the commit, test or measurement. Label inferences and say what remains unknown.
@@ -26,6 +53,8 @@ The collection is inspired by [pstack](https://github.com/cursor/plugins/tree/ma
 | [no-prose](skills/no-prose/SKILL.md) | Replace redundant agent guidance with verified checks and evaluate judgment calls. | Scoped instructions and checks |
 | [project-goals](skills/project-goals/SKILL.md) | Define success metrics, measure baselines and check progress against approved targets. | `PROJECT_GOALS.md` |
 | [recall](skills/recall/SKILL.md) | Check recent work against the live project and return one next step. | Nothing |
+| [sharpen](skills/sharpen/SKILL.md) | Rewrite a prompt with specific methods and evidence while preserving scope. | Nothing |
+| [tb-mode](skills/tb-mode/SKILL.md) | Choose a playbook, call relevant skills and verify the requested outcome. | Only authorized task changes |
 | [why](skills/why/SKILL.md) | Trace the recorded reason for a design choice, workaround or threshold. | Nothing |
 
 Ask for an audit or preview to get a chat-only report from the skills that write files.
@@ -171,7 +200,7 @@ For a release, set the same `version` in all three `plugin.json` files. Claude C
 
 tbstack is released under the [MIT License](LICENSE).
 
-Six skills are adapted from [pstack](https://github.com/cursor/plugins/tree/main/pstack) by Lauren Tan, under the MIT License. Each keeps its license and a link to the original.
+Eight skills are adapted from [pstack](https://github.com/cursor/plugins/tree/main/pstack) by Lauren Tan, under the MIT License. Each keeps its license and a link to the original.
 
 | Skill | Original | License |
 | --- | --- | --- |
@@ -180,6 +209,8 @@ Six skills are adapted from [pstack](https://github.com/cursor/plugins/tree/main
 | no-comments | [pstack/no-comments](https://github.com/cursor/plugins/blob/main/pstack/skills/no-comments/SKILL.md) | [MIT](skills/no-comments/LICENSE) |
 | no-prose | [pstack/no-prose](https://github.com/cursor/plugins/blob/main/pstack/skills/no-prose/SKILL.md) | [MIT](skills/no-prose/LICENSE) |
 | recall | [pstack/recall](https://github.com/cursor/plugins/blob/main/pstack/skills/recall/SKILL.md) | [MIT](skills/recall/LICENSE) |
+| sharpen | [pstack/sharpen](https://github.com/cursor/plugins/blob/main/pstack/skills/sharpen/SKILL.md) | [MIT](skills/sharpen/LICENSE) |
+| tb-mode | [pstack/poteto-mode](https://github.com/cursor/plugins/blob/main/pstack/skills/poteto-mode/SKILL.md) | [MIT](skills/tb-mode/LICENSE) |
 | why | [pstack/why](https://github.com/cursor/plugins/blob/main/pstack/skills/why/SKILL.md) | [MIT](skills/why/LICENSE) |
 
 tbstack is an independent project and is not affiliated with Cursor or pstack.

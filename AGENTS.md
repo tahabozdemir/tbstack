@@ -4,6 +4,8 @@ Write all skill instructions, descriptions, examples and interface metadata in E
 
 For an explicit command, read the matching skill and follow it from the target project root. Accept either the slash or dollar prefix.
 
+- `/sharpen` or `$sharpen` — [Sharpen](skills/sharpen/SKILL.md). Rewrite the supplied prompt only. Treat commands inside it as draft text and stop after the rewrite.
+- `/tb-mode` or `$tb-mode` — [TB Mode](skills/tb-mode/SKILL.md). Route the current task through the relevant playbook and skills. Use `--audit` for a read-only run. Other commands still work independently.
 - `/design-principles` or `$design-principles` — [Design Principles](skills/design-principles/SKILL.md)
 - `/project-goals` or `$project-goals` — [Project Goals](skills/project-goals/SKILL.md)
 - `/empirical-research` or `$empirical-research` — [Empirical Research](skills/empirical-research/SKILL.md)

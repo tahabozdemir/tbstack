@@ -1,0 +1,6 @@
+interface:
+  display_name: "TB Mode"
+  short_description: "Route an engineering task and verify the result"
+  default_prompt: "$tb-mode Work through this task using the appropriate playbook and verify the outcome."
+policy:
+  allow_implicit_invocation: false
